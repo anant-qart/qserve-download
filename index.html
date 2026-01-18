@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>QServe App Download</title>
+  <script>
+    var ua = navigator.userAgent || navigator.vendor || window.opera;
+
+    if (/android/i.test(ua)) {
+      window.location.href = "https://play.google.com/store/apps/details?id=com.qart.qserve";
+    } 
+    else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      window.location.href = "https://apps.apple.com/in/app/qserve/id6472908863";
+    } 
+    else {
+      document.body.innerHTML = `
+        <h2>Download QServe App</h2>
+        <p>Please choose your platform:</p>
+        <p>
+          <a href="https://play.google.com/store/apps/details?id=com.qart.qserve">Android (Play Store)</a><br><br>
+          <a href="https://apps.apple.com/in/app/qserve/id6472908863">iPhone (App Store)</a>
+        </p>
+      `;
+    }
+  </script>
+</head>
+<body>
+  <p>Redirecting to app store…</p>
+</body>
+</html>
